@@ -38,3 +38,7 @@ def menu(restaurant_id: str, db: Session = Depends(get_db)):
     fields = ("id", "name", "veg_type", "jain_friendly", "spice_level", "allergens", "price", "prep_minutes", "rating")
     info = {k: getattr(r, k) for k in ("id", "name", "cuisine", "city", "rating", "is_open", "open_hours", "price_band")}
     return {"restaurant": info, "dishes": [{k: getattr(d, k) for k in fields} for d in rows]}
+
+from .auth import router as auth_router  # noqa: E402
+
+app.include_router(auth_router)

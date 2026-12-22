@@ -31,3 +31,7 @@ The dataset has no photos. `python scripts/fetch_photos.py` downloads some from 
 
 ## Tests
 In `backend`: `.\.venv\Scripts\python -m pytest -q`
+
+## Test token
+
+    Invoke-RestMethod -Method Post http://localhost:8000/api/eval/token -ContentType application/json -Body '{"diet":"veg","allergens":["peanuts"],"city":"Bengaluru","budget":500}'

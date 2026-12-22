@@ -1,4 +1,5 @@
-from sqlalchemy import CheckConstraint, ForeignKey, String
+from datetime import datetime
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column
 from .db import Base
@@ -32,3 +33,23 @@ class Dish(Base):
     price: Mapped[int]
     prep_minutes: Mapped[int]
     rating: Mapped[float]
+
+
+class User(Base):
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str | None] = mapped_column(unique=True)  # empty for eval users
+    password_hash: Mapped[str | None]
+    name: Mapped[str] = mapped_column(default="")
+    address: Mapped[str] = mapped_column(default="")
+    city: Mapped[str] = mapped_column(default="Bengaluru")
+    diet: Mapped[str] = mapped_column(default="veg")
+    allergens: Mapped[list[str]] = mapped_column(ARRAY(String), default=list)
+    budget: Mapped[int | None]
+
+
+class AuthToken(Base):
+    __tablename__ = "auth_tokens"
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
