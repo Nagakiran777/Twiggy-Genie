@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @theme {
   --color-leaf: #0f5c45;
+  --color-leaf-deep: #12392d;
   --color-ink: #16211d;
   --color-paper: #fbfcfa;
   --color-turmeric: #f2b705;
@@ -8,4 +9,9 @@
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-sans: "Figtree", system-ui, sans-serif;
 }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --color-ink: #edf3ef; --color-paper: #0f1915; --color-leaf: #6fd0ac; --color-chilli: #ff8178; }
+}
 body { @apply bg-paper text-ink font-sans; }
+.chip { @apply cursor-pointer rounded-full border border-ink/25 px-4 py-2 text-sm transition active:scale-95 aria-pressed:border-leaf aria-pressed:bg-leaf aria-pressed:text-paper; }
+:focus-visible { outline: 3px solid var(--color-turmeric); outline-offset: 2px; }

@@ -1,4 +1,4 @@
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import func, select
@@ -27,3 +27,14 @@ def health(db: Session = Depends(get_db)):
 def restaurants(city: str = "Bengaluru", db: Session = Depends(get_db)):
     rows = db.scalars(select(Restaurant).where(Restaurant.city == city).order_by(Restaurant.rating.desc(), Restaurant.id))
     return [{k: getattr(r, k) for k in ("id", "name", "cuisine", "rating", "is_open", "price_band")} for r in rows]
+
+
+@app.get("/api/restaurants/{restaurant_id}/menu")
+def menu(restaurant_id: str, db: Session = Depends(get_db)):
+    r = db.get(Restaurant, restaurant_id)
+    if not r:
+        raise HTTPException(404, "Restaurant not found")
+    rows = db.scalars(select(Dish).where(Dish.restaurant_id == restaurant_id).order_by(Dish.id))
+    fields = ("id", "name", "veg_type", "jain_friendly", "spice_level", "allergens", "price", "prep_minutes", "rating")
+    info = {k: getattr(r, k) for k in ("id", "name", "cuisine", "city", "rating", "is_open", "open_hours", "price_band")}
+    return {"restaurant": info, "dishes": [{k: getattr(d, k) for k in fields} for d in rows]}
