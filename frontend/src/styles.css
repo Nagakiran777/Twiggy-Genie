@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@theme {
+  --color-leaf: #0f5c45;
+  --color-ink: #16211d;
+  --color-paper: #fbfcfa;
+  --color-turmeric: #f2b705;
+  --color-chilli: #c7362f;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+}
+body { @apply bg-paper text-ink font-sans; }
