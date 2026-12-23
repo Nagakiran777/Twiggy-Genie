@@ -1,17 +1,25 @@
 @import "tailwindcss";
 @theme {
-  --color-leaf: #0f5c45;
-  --color-leaf-deep: #12392d;
-  --color-ink: #16211d;
-  --color-paper: #fbfcfa;
+  --color-brand: #e8490f;
+  --color-brand-soft: #ffede3;
+  --color-good: #157347;
+  --color-ink: #1f1a2e;
+  --color-paper: #ffffff;
   --color-turmeric: #f2b705;
-  --color-chilli: #c7362f;
+  --color-chilli: #c2261d;
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-sans: "Figtree", system-ui, sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; --color-ink: #edf3ef; --color-paper: #0f1915; --color-leaf: #6fd0ac; --color-chilli: #ff8178; }
-}
-body { @apply bg-paper text-ink font-sans; }
-.chip { @apply cursor-pointer rounded-full border border-ink/25 px-4 py-2 text-sm transition active:scale-95 aria-pressed:border-leaf aria-pressed:bg-leaf aria-pressed:text-paper; }
+body { @apply min-h-screen text-ink font-sans; background: #fffaf6; }
+body::before { content: ""; position: fixed; inset: -20%; z-index: -1; animation: drift 18s ease-in-out infinite alternate;
+  background: radial-gradient(circle at 15% 20%, #ffd9a8 0, transparent 35%), radial-gradient(circle at 85% 30%, #ffc4d6 0, transparent 35%), radial-gradient(circle at 50% 90%, #d9ccff 0, transparent 40%); }
+@keyframes drift { to { transform: translate(5%, -4%) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+.hero { position: relative; overflow: hidden; background: linear-gradient(120deg, #ff7a18, #e8334f 55%, #7b2ff7); }
+.card { @apply rounded-2xl border border-white bg-paper shadow-lg shadow-orange-900/5; }
+.btn { @apply cursor-pointer rounded-xl px-6 py-3 font-bold text-white shadow-lg transition hover:-translate-y-0.5 active:scale-95 disabled:opacity-50; background: linear-gradient(100deg, #e8490f, #d62a63); }
+.chip { @apply cursor-pointer rounded-full border border-ink/15 bg-paper px-4 py-2 text-sm transition hover:border-brand active:scale-95 aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white; }
+.field { @apply rounded-xl border border-ink/15 bg-paper px-4 py-3 shadow-sm; }
+.tab { @apply rounded-full px-4 py-2 font-semibold; }
+.tab.active { @apply bg-brand-soft text-brand; }
 :focus-visible { outline: 3px solid var(--color-turmeric); outline-offset: 2px; }

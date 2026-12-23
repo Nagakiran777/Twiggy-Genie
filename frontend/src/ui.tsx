@@ -18,9 +18,10 @@ export function Photo({ dish, className = "" }: { dish: string; className?: stri
   const slug = dish.replace(/ \((Combo|Large|Regular|Special)\)$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const [failed, setFailed] = useState("");
   return (
-    <div className={`overflow-hidden bg-leaf-deep ${className}`}>
+    <div className={`relative grid place-items-center overflow-hidden bg-linear-to-br from-amber-300 via-orange-400 to-pink-500 ${className}`}>
+      <span aria-hidden className="absolute text-4xl">🍽️</span>
       {failed !== slug && <img src={`/dishes/${slug}.jpg`} alt={`Illustration of ${dish}`} loading="lazy" onError={() => setFailed(slug)}
-        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
+        className="relative h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
     </div>
   );
 }

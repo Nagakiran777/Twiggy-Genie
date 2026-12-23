@@ -1,29 +1,48 @@
 import { MotionConfig } from "motion/react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Link, Route, Routes } from "react-router";
+import { BrowserRouter, Link, NavLink, Route, Routes } from "react-router";
 import { Account } from "./account";
+import { CartPage, CartProvider, CartToast, useCart } from "./cart";
+import { Orders } from "./orders";
+import { GenieDock } from "./chat";
 import { Discover, MenuPage } from "./pages";
 import "./styles.css";
+
+const TABS = [["/", "Home"], ["/cart", "Cart"], ["/orders", "Orders"], ["/account", "Account"]];
+
+function Tabs({ className = "" }) {
+  const count = useCart().cart?.items.reduce((s, i) => s + i.quantity, 0);
+  return <>{TABS.map(([to, label]) => <NavLink key={to} to={to} end className={`tab ${className}`}>{label}{to === "/cart" && !!count && ` (${count})`}</NavLink>)}</>;
+}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <div className="mx-auto max-w-6xl px-5 pb-16">
-          <nav className="flex items-center justify-between border-b border-ink/15 py-4">
-            <Link to="/" className="font-display text-2xl font-extrabold text-leaf">Twiggy Genie</Link>
-            <Link to="/account" className="chip">Account</Link>
+      <BrowserRouter><CartProvider>
+        <header className="sticky top-0 z-30 border-b border-ink/10 bg-paper/95 backdrop-blur">
+          <nav className="mx-auto flex max-w-6xl items-center gap-2 px-5 py-3">
+            <Link to="/" className="mr-auto font-display text-2xl font-extrabold text-brand">Twiggy Genie</Link>
+            <Tabs className="max-sm:hidden" />
           </nav>
-          <p className="pt-2 text-right text-sm opacity-70">Photos are illustrations. <a className="underline" href="/dishes/credits.json">Credits</a></p>
+        </header>
+        <div className="mx-auto max-w-6xl px-5 pb-32">
           <main><Routes>
             <Route path="/" element={<Discover />} />
             <Route path="/restaurant/:id" element={<MenuPage />} />
             <Route path="/account" element={<Account />} />
+            <Route path="/orders" element={<Orders />} />
+            <Route path="/cart" element={<CartPage />} />
             <Route path="*" element={<p className="py-10">Page not found. <Link to="/" className="underline">See restaurants</Link></p>} />
           </Routes></main>
+          <p className="py-8 text-center text-xs opacity-60">Photos are illustrations. <a className="underline" href="/dishes/credits.json">Credits</a></p>
+          <CartToast />
+          <GenieDock />
         </div>
-      </BrowserRouter>
+        <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 flex justify-around border-t border-ink/10 bg-paper py-2 sm:hidden">
+          <Tabs />
+        </nav>
+      </CartProvider></BrowserRouter>
     </MotionConfig>
   </StrictMode>,
 );

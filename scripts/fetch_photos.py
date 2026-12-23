@@ -13,7 +13,6 @@ def get(url):
 
 dishes = json.loads((ROOT / "data/dataset/dishes.json").read_text(encoding="utf-8"))
 names = sorted({re.sub(r" \((Combo|Large|Regular|Special)\)$", "", d["name"]) for d in dishes})
-OUT.mkdir(parents=True, exist_ok=True)
 file = OUT / "credits.json"
 credits = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
 for name in names:
