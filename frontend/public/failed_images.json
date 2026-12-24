@@ -1,0 +1,845 @@
+[
+  {
+    "type": "restaurant",
+    "id": "R001",
+    "name": "Chaat Hub 1",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Bengaluru"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R002",
+    "name": "Dosa Express 2",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Mumbai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R004",
+    "name": "Royal Corner 4",
+    "queries": [
+      "Biryani restaurant interior",
+      "Biryani dining restaurant",
+      "Biryani food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R006",
+    "name": "Sweet House 6",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R009",
+    "name": "Dragon Express 9",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Delhi"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R010",
+    "name": "Tiffin Hub 10",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R012",
+    "name": "Desi House 12",
+    "queries": [
+      "Biryani restaurant interior",
+      "Biryani dining restaurant",
+      "Biryani food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R014",
+    "name": "Urban Kitchen 14",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Mumbai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R017",
+    "name": "Masala Kitchen 17",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Pune"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R018",
+    "name": "Masala Junction 18",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R020",
+    "name": "Green House 20",
+    "queries": [
+      "Biryani restaurant interior",
+      "Biryani dining restaurant",
+      "Biryani food restaurant Mumbai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R025",
+    "name": "Dosa Co 25",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Bengaluru"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R026",
+    "name": "Urban Co 26",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Mumbai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R028",
+    "name": "Urban Express 28",
+    "queries": [
+      "Biryani restaurant interior",
+      "Biryani dining restaurant",
+      "Biryani food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R029",
+    "name": "Tadka Junction 29",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Pune"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R030",
+    "name": "Green Express 30",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R033",
+    "name": "Tadka Express 33",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Delhi"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R034",
+    "name": "Chaat Darbar 34",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R036",
+    "name": "Sweet Kitchen 36",
+    "queries": [
+      "Biryani restaurant interior",
+      "Biryani dining restaurant",
+      "Biryani food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R038",
+    "name": "Dosa Point 38",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Mumbai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R041",
+    "name": "Dosa House 41",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Pune"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R042",
+    "name": "Biryani Co 42",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R043",
+    "name": "Grill Co 43",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Bengaluru"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R044",
+    "name": "Chaat Corner 44",
+    "queries": [
+      "Biryani restaurant interior",
+      "Biryani dining restaurant",
+      "Biryani food restaurant Mumbai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R046",
+    "name": "Royal Kitchen 46",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R049",
+    "name": "Chaat House 49",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Bengaluru"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R052",
+    "name": "Urban Junction 52",
+    "queries": [
+      "Biryani restaurant interior",
+      "Biryani dining restaurant",
+      "Biryani food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R054",
+    "name": "Tiffin Corner 54",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R057",
+    "name": "Tadka Co 57",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Delhi"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R058",
+    "name": "Dosa Darbar 58",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R060",
+    "name": "Masala House 60",
+    "queries": [
+      "Biryani restaurant interior",
+      "Biryani dining restaurant",
+      "Biryani food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R062",
+    "name": "Dragon Point 62",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Mumbai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R064",
+    "name": "Spice House 64",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R065",
+    "name": "Desi Darbar 65",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Pune"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R066",
+    "name": "Dragon Hub 66",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R068",
+    "name": "Masala Cafe 68",
+    "queries": [
+      "Biryani restaurant interior",
+      "Biryani dining restaurant",
+      "Biryani food restaurant Mumbai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R070",
+    "name": "Biryani Hub 70",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R071",
+    "name": "Tiffin Cafe 71",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Pune"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R073",
+    "name": "Tadka Cafe 73",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Bengaluru"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R074",
+    "name": "Desi Kitchen 74",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Mumbai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R076",
+    "name": "Tiffin Express 76",
+    "queries": [
+      "Biryani restaurant interior",
+      "Biryani dining restaurant",
+      "Biryani food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R078",
+    "name": "Tadka Junction 78",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R081",
+    "name": "Sweet Kitchen 81",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Delhi"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R082",
+    "name": "Green Hub 82",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R084",
+    "name": "Tadka Point 84",
+    "queries": [
+      "Biryani restaurant interior",
+      "Biryani dining restaurant",
+      "Biryani food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R085",
+    "name": "Sweet Corner 85",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Bengaluru"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R086",
+    "name": "Tadka Co 86",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Mumbai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R089",
+    "name": "Spice Express 89",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Pune"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R090",
+    "name": "Tiffin Junction 90",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R094",
+    "name": "Spice House 94",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R097",
+    "name": "Dosa Junction 97",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Bengaluru"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R098",
+    "name": "Dosa Junction 98",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Mumbai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R100",
+    "name": "Masala Point 100",
+    "queries": [
+      "Biryani restaurant interior",
+      "Biryani dining restaurant",
+      "Biryani food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R102",
+    "name": "Coastal Express 102",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R105",
+    "name": "Spice Junction 105",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Delhi"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R106",
+    "name": "Tadka House 106",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R108",
+    "name": "Grill Darbar 108",
+    "queries": [
+      "Biryani restaurant interior",
+      "Biryani dining restaurant",
+      "Biryani food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R110",
+    "name": "Urban Darbar 110",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Mumbai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R113",
+    "name": "Coastal Kitchen 113",
+    "queries": [
+      "North Indian restaurant interior",
+      "North Indian dining restaurant",
+      "North Indian food restaurant Pune"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R114",
+    "name": "Coastal Point 114",
+    "queries": [
+      "South Indian restaurant interior",
+      "South Indian dining restaurant",
+      "South Indian food restaurant Chennai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R116",
+    "name": "Tiffin Co 116",
+    "queries": [
+      "Biryani restaurant interior",
+      "Biryani dining restaurant",
+      "Biryani food restaurant Mumbai"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "restaurant",
+    "id": "R118",
+    "name": "Biryani Corner 118",
+    "queries": [
+      "Healthy restaurant interior",
+      "Healthy dining restaurant",
+      "Healthy food restaurant Hyderabad"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "dishe",
+    "id": "Bhel Puri",
+    "name": "Bhel Puri",
+    "queries": [
+      "Bhel Puri",
+      "\"Bhel Puri\" Indian food"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "dishe",
+    "id": "Chocolate Brownie",
+    "name": "Chocolate Brownie",
+    "queries": [
+      "Chocolate Brownie",
+      "\"Chocolate Brownie\" Indian food"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "dishe",
+    "id": "Chole Bhature",
+    "name": "Chole Bhature",
+    "queries": [
+      "Chole Bhature",
+      "\"Chole Bhature\" Indian food"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "dishe",
+    "id": "Medu Vada",
+    "name": "Medu Vada",
+    "queries": [
+      "Medu Vada",
+      "\"Medu Vada\" Indian food"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "dishe",
+    "id": "Millet Khichdi",
+    "name": "Millet Khichdi",
+    "queries": [
+      "Millet Khichdi",
+      "\"Millet Khichdi\" Indian food"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "dishe",
+    "id": "Paneer Biryani",
+    "name": "Paneer Biryani",
+    "queries": [
+      "Paneer Biryani",
+      "\"Paneer Biryani\" Indian food"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "dishe",
+    "id": "Sprouts Chaat",
+    "name": "Sprouts Chaat",
+    "queries": [
+      "Sprouts Chaat",
+      "\"Sprouts Chaat\" Indian food"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "dishe",
+    "id": "Vada Pav",
+    "name": "Vada Pav",
+    "queries": [
+      "Vada Pav",
+      "\"Vada Pav\" Indian food"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  },
+  {
+    "type": "cuisine",
+    "id": "South Indian",
+    "name": "South Indian",
+    "queries": [
+      "South Indian cuisine food",
+      "South Indian traditional dishes"
+    ],
+    "reason": "No candidate passed relevance checks or a valid image could not be downloaded.",
+    "manual_review_required": true
+  }
+]

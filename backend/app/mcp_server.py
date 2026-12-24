@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import datetime, timezone
+from typing import Literal
 
 from fastapi import HTTPException
 from mcp.server import MCPServer
@@ -115,14 +116,15 @@ def signed_in():
 @server.tool()
 def search_restaurants(cuisine: str | None = None, veg: bool = False, max_price: int | None = None,
                        min_rating: float | None = None, max_eta_minutes: int | None = None,
-                       dish: str | None = None, min_spice: int = 0) -> list[RestaurantOut]:
+                       dish: str | None = None, min_spice: int = 0,
+                       diet: Literal["veg", "jain", "eggetarian"] | None = None) -> list[RestaurantOut]:
     """Search restaurants in the user's city. Give dish (name text), min_spice (0-5) or max_price to also get
-    matching dishes that are safe for this user."""
+    matching dishes that are safe for this user. Give diet when the request is stricter than the profile."""
     with signed_in() as (db, user):
         rows = shop.search(db, user.city, cuisine, veg, max_price, min_rating, max_eta_minutes)
-        if not (dish or min_spice or max_price):
+        if not (dish or min_spice or max_price or diet):
             return rows[:20]
-        hits = shop.search_dishes(db, user.city, dish or "", max_price, min_spice, veg, user, limit=200)
+        hits = shop.search_dishes(db, user.city, dish or "", max_price, min_spice, veg, user, limit=200, diet=diet)
         for row in rows:
             row["matching_dishes"] = [h for h in hits if h["restaurant_id"] == row["id"]
                                       and (not max_eta_minutes or h["eta_minutes"] <= max_eta_minutes)][:3]

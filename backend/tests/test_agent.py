@@ -14,14 +14,15 @@ from tests.test_cart import client, pick
 def test_order_needs_a_yes(monkeypatch):
     token = client.post("/api/eval/token", json={"diet": "nonveg", "allergens": [], "city": "Pune"}).json()["token"]
     dish = pick(Restaurant.is_open, Restaurant.city == "Pune")
-    steps = [("add_to_cart", {"dish_id": dish}), ("preview_order", {}), None]
+    steps = [("add_to_cart", {"dish_id": dish}), None]  # the server previews by itself
 
     async def fake(messages, tools):
         assert "place_order" not in [t["function"]["name"] for t in tools]
         step = steps.pop(0)
         if not step:
-            return {"content": "Reply yes to order."}
-        return {"tool_calls": [{"id": step[0], "type": "function", "function": {"name": step[0], "arguments": json.dumps(step[1])}}]}
+            yield "message", {"content": "Reply yes to order."}
+            return
+        yield "message", {"tool_calls": [{"id": step[0], "type": "function", "function": {"name": step[0], "arguments": json.dumps(step[1])}}]}
 
     monkeypatch.setattr(agent, "llm", fake)
     with Session(engine) as db:

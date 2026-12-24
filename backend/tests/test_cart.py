@@ -48,3 +48,17 @@ def test_cart_rules_and_isolation():
 def test_search_filters():
     rows = client.get("/api/restaurants", params={"city": "Pune", "max_eta": 30, "min_rating": 4}).json()
     assert all(r["eta_minutes"] <= 30 and r["rating"] >= 4 for r in rows)
+
+
+def test_request_diet_narrows_search():
+    from app.shop import search_dishes
+    with Session(engine) as db:
+        hits = search_dishes(db, "Pune", diet="jain", limit=50)
+        assert hits and all(db.get(Dish, h["id"]).jain_friendly for h in hits)
+
+
+def test_meal_words_are_not_dish_names():
+    from app.shop import search_dishes
+    with Session(engine) as db:
+        assert search_dishes(db, "Bengaluru", "dessert", max_price=150, veg=True)
+        assert search_dishes(db, "Pune", "light lunch", diet="jain")

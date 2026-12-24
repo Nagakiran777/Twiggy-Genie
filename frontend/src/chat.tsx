@@ -3,6 +3,7 @@ import { type FormEvent, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { BASE, session } from "./api";
 import { useCart } from "./cart";
+import { Photo } from "./ui";
 
 const STEPS: Record<string, string> = { search_restaurants: "Searching restaurants", get_menu: "Reading the menu", add_to_cart: "Updating your cart",
   view_cart: "Checking your cart", preview_order: "Preparing your order summary", place_order: "Placing your order", track_order: "Tracking your order", cancel_order: "Cancelling your order" };
@@ -31,7 +32,8 @@ export function GenieDock() {
   }, [messages, memory, pending, tools, open]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
-  const { reload } = useCart();
+  const { reload, cart, change } = useCart();
+  const [cards, setCards] = useState<{ id: string; name: string; price: number; place: string }[]>([]);
 
   async function ask(content: string) {
     if (!content.trim() || busy) return;
@@ -40,6 +42,8 @@ export function GenieDock() {
     setText("");
     setTools([]);
     setBusy(true);
+    setCards([]);
+    let streamed = "";
     const answer = (reply: string) => setMessages([...history, { role: "assistant", content: reply }]);
     try {
       const res = await fetch(`${BASE}/api/chat`, {
@@ -57,8 +61,9 @@ export function GenieDock() {
         buffer = lines.pop()!;
         for (const line of lines) {
           const event = JSON.parse(line);
-          if (event.tool) setTools((t) => [...t, event.tool]);
-          else { answer(event.reply); setPending(event.pending); if (event.memory) setMemory(event.memory); }
+          if (event.tool) { setTools((t) => [...t, event.tool]); streamed = ""; reload(); }
+          else if (event.delta) { streamed += event.delta; answer(streamed); }
+          else { setCards(event.dishes ?? []); answer(event.reply); setPending(event.pending); if (event.memory) setMemory(event.memory); }
         }
       }
       reload();
@@ -93,8 +98,21 @@ export function GenieDock() {
               </motion.p>
             ))}
             {busy && <motion.p animate={{ opacity: [0.3, 1, 0.3] }} transition={{ repeat: Infinity, duration: 1.2 }}>Genie is thinking…</motion.p>}
+            {cards.map((d) => (
+              <motion.div key={d.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="group card flex items-center gap-3 p-2">
+                <Photo dish={d.name} className="h-14 w-14 shrink-0 rounded-lg" />
+                <p className="min-w-0 flex-1 text-sm"><b>{d.name}</b><br />₹{d.price}, {d.place}</p>
+                <button className="chip" onClick={() => change(d.id, 1, true)}>Add</button>
+              </motion.div>
+            ))}
             <div ref={end} />
           </div>
+          {!!cart?.items.length && (
+            <div aria-label="Live cart" className="card mb-2 max-h-32 overflow-y-auto p-3 text-sm">
+              <p className="flex justify-between font-bold"><Link to="/cart" className="underline">Live cart</Link><span>₹{cart.subtotal}</span></p>
+              {cart.items.map((i) => <motion.p layout key={i.dish_id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>{i.quantity} × {i.name}</motion.p>)}
+            </div>
+          )}
           {pending && !busy && <button className="btn mb-2" onClick={() => ask("yes")}>Yes, place the order</button>}
           <form onSubmit={submit} className="flex gap-2">
             <input value={text} onChange={(e) => setText(e.target.value)} maxLength={500} aria-label="Message Genie" placeholder="Ask for any food" className="field min-w-0 flex-1" />

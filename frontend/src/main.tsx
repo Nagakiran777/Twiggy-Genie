@@ -35,7 +35,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/cart" element={<CartPage />} />
             <Route path="*" element={<p className="py-10">Page not found. <Link to="/" className="underline">See restaurants</Link></p>} />
           </Routes></main>
-          <p className="py-8 text-center text-xs opacity-60">Photos are illustrations. <a className="underline" href="/dishes/credits.json">Credits</a></p>
+          <p className="py-8 text-center text-xs opacity-60">Photos are illustrations. <a className="underline" href="/image_credits.json">Credits</a>, <a className="underline" href="/dishes/credits.json">more credits</a></p>
           <CartToast />
           <GenieDock />
         </div>

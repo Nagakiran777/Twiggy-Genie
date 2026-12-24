@@ -1,9 +1,10 @@
 """Search and cart logic. REST and (later) MCP tools both call these functions."""
+import re
 from math import asin, ceil, cos, radians, sin, sqrt
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy import delete, func, select
+from sqlalchemy import case, delete, func, or_, select, true
 from sqlalchemy.orm import Session
 
 from .auth import current_user
@@ -12,6 +13,9 @@ from .models import CartItem, Dish, Restaurant, User
 
 router = APIRouter(prefix="/api")
 SPEED_KMH = 20
+DESSERTS = ("Gulab Jamun", "Rasmalai", "Brownie", "Custard", "Chikki", "Kheer", "Kulfi", "Halwa", "Ice Cream")
+MEAL_WORDS = {"", "a", "light", "lunch", "dinner", "meal", "food", "dish", "breakfast", "spicy", "veg", "vegetarian",
+              "jain", "gluten", "dairy", "free", "without", "something"}
 
 
 def travel_minutes(db: Session, r: Restaurant) -> int:
@@ -110,17 +114,29 @@ def clear_cart(user: User = Depends(current_user), db: Session = Depends(get_db)
     return view_cart(db, user)
 
 
-def search_dishes(db: Session, city: str, q: str = "", max_price=None, min_spice=0, veg=False, user=None, limit=24) -> list[dict]:
+def search_dishes(db: Session, city: str, q: str = "", max_price=None, min_spice=0, veg=False, user=None, limit=24, diet=None) -> list[dict]:
     """Dishes matching a dish or restaurant name. With a user, blocked dishes are left out."""
     q = q.strip()
-    name_match = Dish.name.icontains(q, autoescape=True)
+    sweet = or_(*[Dish.name.icontains(n) for n in DESSERTS])
+    words = set(re.findall(r"[a-z]*", q.lower()))
+    if words & {"dessert", "desserts", "sweet", "sweets"}:
+        name_match = place_match = sweet
+    elif q and words <= MEAL_WORDS:  # a meal or diet word, not a dish name
+        name_match = place_match = ~sweet
+    else:
+        name_match = Dish.name.icontains(q, autoescape=True) if q else true()
+        place_match = Restaurant.name.icontains(q, autoescape=True)
     query = select(Dish, Restaurant).join(Restaurant).where(
-        Restaurant.city == city, name_match | Restaurant.name.icontains(q, autoescape=True), Dish.spice_level >= min_spice)
+        Restaurant.city == city, name_match | place_match, Dish.spice_level >= min_spice)
     if max_price:
         query = query.where(Dish.price <= max_price)
     if veg:
         query = query.where(Dish.veg_type == "veg")
-    query = query.order_by(Restaurant.is_open.desc(), name_match.desc(), Restaurant.rating.desc(), Dish.rating.desc(), Dish.id)
+    if diet == "jain":
+        query = query.where(Dish.jain_friendly)
+    elif diet:
+        query = query.where(Dish.veg_type.in_(["veg"] if diet == "veg" else ["veg", "egg"]))
+    query = query.order_by(Restaurant.is_open.desc(), case((name_match, 1), else_=0).desc(), Restaurant.rating.desc(), Dish.rating.desc(), Dish.id)
     hits, travel = [], {}
     for d, r in db.execute(query):
         if user and blocked_reason(user, d, r):

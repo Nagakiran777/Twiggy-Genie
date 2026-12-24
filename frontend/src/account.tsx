@@ -6,7 +6,7 @@ type User = { email: string | null; name: string; address: string; city: string;
 export type Address = { id: number; label: string; line: string; city: string; is_default: boolean };
 const CITIES = ["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"];
 const ALLERGENS = ["dairy", "gluten", "soy", "peanut", "tree_nut", "egg", "shellfish"];
-const DIETS: Record<string, string> = { veg: "Vegetarian", jain: "Jain", eggetarian: "Eggetarian", nonveg: "Non-vegetarian" };
+const DIETS: Record<string, string> = { veg: "Vegetarian", jain: "Jain", eggetarian: "Eggetarian", nonveg: "Anything (veg and non-veg)" };
 const read = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); return new FormData(e.currentTarget); };
 
 export function AddressForm({ start, onSaved, onCancel }: { start?: Address; onSaved: (rows: Address[]) => void; onCancel: () => void }) {
@@ -85,8 +85,9 @@ export function Account() {
       <Card title="Food preferences" action={editing === "food" ? "Cancel" : "Edit"} onAction={() => toggle("food")}>
         {editing === "food" ? (
           <form onSubmit={(e) => { const f = read(e); update({ diet: f.get("diet"), allergens: f.getAll("allergens"), budget: Number(f.get("budget")) || null }); }} className="grid gap-3">
-            <select name="diet" aria-label="Diet" defaultValue={user.diet} className="field">{Object.entries(DIETS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-            <div className="flex flex-wrap gap-2">{[...new Set([...ALLERGENS, ...user.allergens])].map((a) => <label key={a} className="chip has-checked:border-chilli has-checked:text-chilli"><input type="checkbox" name="allergens" value={a} defaultChecked={user.allergens.includes(a)} className="mr-2" />{a.replace("_", " ")}</label>)}</div>
+            <label htmlFor="diet" className="font-semibold">What do you eat?</label>
+            <select id="diet" name="diet" defaultValue={user.diet} className="field">{Object.entries(DIETS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+            <fieldset><legend className="mb-2 font-semibold">Select anything you want to avoid (allergies)</legend><div className="flex flex-wrap gap-2">{[...new Set([...ALLERGENS, ...user.allergens])].map((a) => <label key={a} className="chip has-checked:border-chilli has-checked:text-chilli"><input type="checkbox" name="allergens" value={a} defaultChecked={user.allergens.includes(a)} className="mr-2" />{a.replace("_", " ")}</label>)}</div></fieldset>
             <input name="budget" type="number" min={1} aria-label="Usual budget" placeholder="Usual budget in ₹" defaultValue={user.budget ?? ""} className="field" />
             <button className="btn">Save</button>
           </form>

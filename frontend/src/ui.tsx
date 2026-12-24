@@ -14,13 +14,18 @@ export function useApi<T>(path: string) {
   return { ...current, retry: () => setTries((n) => n + 1) };
 }
 
-export function Photo({ dish, className = "" }: { dish: string; className?: string }) {
-  const slug = dish.replace(/ \((Combo|Large|Regular|Special)\)$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const [failed, setFailed] = useState("");
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const restaurantPhotos = (id: string, cuisine: string) => [`/restaurants/${slug(id)}.jpg`, `/cuisines/${slug(cuisine)}.jpg`];
+export const cuisinePhotos = (cuisine: string) => [`/cuisines/${slug(cuisine)}.jpg`];
+
+export function Photo({ dish, sources = [], className = "" }: { dish: string; sources?: string[]; className?: string }) {
+  const all = [...sources, `/dishes/${slug(dish.replace(/ \((Combo|Large|Regular|Special)\)$/, ""))}.jpg`];
+  const [failed, setFailed] = useState<string[]>([]);
+  const src = all.find((s) => !failed.includes(s)); // try the next one when a file is missing
   return (
     <div className={`relative grid place-items-center overflow-hidden bg-linear-to-br from-amber-300 via-orange-400 to-pink-500 ${className}`}>
       <span aria-hidden className="absolute text-4xl">🍽️</span>
-      {failed !== slug && <img src={`/dishes/${slug}.jpg`} alt={`Illustration of ${dish}`} loading="lazy" onError={() => setFailed(slug)}
+      {src && <img key={src} src={src} alt={`Illustration of ${dish}`} loading="lazy" onError={() => setFailed((f) => [...f, src])}
         className="relative h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
     </div>
   );

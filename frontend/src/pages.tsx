@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router";
 import { send, session, type Menu, type Restaurant } from "./api";
 import { useCart } from "./cart";
-import { COVER, Failed, Photo, Skeleton, useApi } from "./ui";
+import { COVER, cuisinePhotos, restaurantPhotos, Failed, Photo, Skeleton, useApi } from "./ui";
 
 const CITIES = ["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"];
 const spring = { type: "spring", stiffness: 260, damping: 30 } as const;
@@ -35,7 +35,7 @@ export function Discover() {
       <div className="flex gap-5 overflow-x-auto py-4">
         {Object.keys(COVER).map((c) => (
           <button key={c} aria-pressed={c === cuisine} onClick={() => setCuisine(c === cuisine ? "All" : c)} className="group w-24 shrink-0 cursor-pointer text-sm font-semibold aria-pressed:text-brand">
-            <Photo dish={COVER[c]} className="mx-auto h-24 w-24 rounded-full ring-brand ring-offset-2 ring-offset-paper group-aria-pressed:ring-4" />
+            <Photo dish={COVER[c]} sources={cuisinePhotos(c)} className="mx-auto h-24 w-24 rounded-full ring-brand ring-offset-2 ring-offset-paper group-aria-pressed:ring-4" />
             <span className="mt-2 block">{c}</span>
           </button>
         ))}
@@ -53,7 +53,7 @@ export function Discover() {
             <motion.li layout key={r.id} transition={spring} whileHover={{ y: -6 }}>
               <Link to={`/restaurant/${r.id}`} state={r} className="group block">
                 <motion.div layoutId={r.id} transition={spring} className="relative">
-                  <Photo dish={COVER[r.cuisine]} className={`h-44 rounded-2xl shadow-sm ${r.is_open ? "" : "grayscale"}`} />
+                  <Photo dish={COVER[r.cuisine]} sources={restaurantPhotos(r.id, r.cuisine)} className={`h-44 rounded-2xl shadow-sm ${r.is_open ? "" : "grayscale"}`} />
                   <span className="absolute bottom-2 left-2 rounded-lg bg-paper px-2 py-1 text-xs font-semibold">{r.is_open ? `${r.eta_minutes} min` : "Closed"}</span>
                 </motion.div>
                 <h2 className="mt-3 truncate font-display text-lg font-semibold">{r.name}</h2>
@@ -109,7 +109,7 @@ export function MenuPage() {
   return (
     <>
       <Link to={data ? `/?city=${data.restaurant.city}` : "/"} className="chip my-4 inline-block">Back to restaurants</Link>
-      {r && <><motion.div layoutId={id} transition={spring}><Photo dish={COVER[r.cuisine]} className="h-56 rounded-3xl sm:h-72" /></motion.div>
+      {r && <><motion.div layoutId={id} transition={spring}><Photo dish={COVER[r.cuisine]} sources={restaurantPhotos(id, r.cuisine)} className="h-56 rounded-3xl sm:h-72" /></motion.div>
         <div className="relative -mt-12 mx-3 rounded-2xl border border-ink/10 bg-paper p-5 shadow-lg sm:mx-8"><h1 className="font-display text-3xl font-extrabold sm:text-4xl">{r.name}</h1>
         <p>{r.cuisine}, rated {r.rating.toFixed(1)}{data && `, open ${data.restaurant.open_hours}`}</p>
         {!r.is_open && <p className="text-chilli">Closed now, so it can’t take orders.</p>}</div></>}
