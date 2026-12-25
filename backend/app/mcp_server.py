@@ -161,10 +161,10 @@ def view_cart() -> CartOut:
 
 
 @server.tool()
-def preview_order(dish_ids: list[str] | None = None) -> PreviewOut:
+def preview_order(dish_ids: list[str] | None = None, address_id: int | None = None) -> PreviewOut:
     """Price the cart (or only the dish_ids given) and get a confirmation id."""
     with signed_in() as (db, user):
-        return orders.preview_order(db, user, dish_ids=dish_ids)
+        return orders.preview_order(db, user, address_id=address_id, dish_ids=dish_ids)
 
 
 @server.tool()

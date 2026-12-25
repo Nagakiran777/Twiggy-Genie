@@ -36,3 +36,18 @@ def test_order_needs_a_yes(monkeypatch):
         assert first["pending"]["confirmation_id"]
         assert asyncio.run(talk("yes", first["pending"]))["ordered"]
     remove(token)
+
+
+def test_clear_cart_in_hinglish():
+    token = client.post("/api/eval/token", json={"diet": "nonveg", "allergens": [], "city": "Pune"}).json()["token"]
+    client.put(f"/api/cart/items/{pick(Restaurant.is_open, Restaurant.city == 'Pune')}", json={"quantity": 2}, headers={"Authorization": f"Bearer {token}"})
+    with Session(engine) as db:
+        user = db.get(User, db.get(AuthToken, digest(token)).user_id)
+
+        async def talk():
+            chat = agent.Chat(messages=[{"role": "user", "content": "mera cart khali karo"}])
+            return [e async for e in agent.run(user, chat)][-1]
+
+        assert "khali" in asyncio.run(talk())["reply"]
+    assert client.get("/api/cart", headers={"Authorization": f"Bearer {token}"}).json()["items"] == []
+    remove(token)

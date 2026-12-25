@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router";
 import { send, session, type Menu, type Restaurant } from "./api";
 import { useCart } from "./cart";
+import { Suggestions } from "./suggest";
 import { COVER, cuisinePhotos, restaurantPhotos, Failed, Photo, Skeleton, useApi } from "./ui";
 
 const CITIES = ["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"];
@@ -31,6 +32,7 @@ export function Discover() {
           <input type="search" aria-label="Search restaurants" placeholder="Search for restaurants or dishes" value={text} onChange={(e) => setText(e.target.value)} className="field flex-1 text-ink" />
         </div>
       </header>
+      {!text.trim() && <Suggestions />}
       <h2 className="mt-8 font-display text-2xl font-semibold">What’s on your mind?</h2>
       <div className="flex gap-5 overflow-x-auto py-4">
         {Object.keys(COVER).map((c) => (

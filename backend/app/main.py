@@ -62,4 +62,10 @@ app.include_router(address_router)
 from .agent import router as agent_router  # noqa: E402
 
 app.include_router(agent_router)
+from .extras import router as extras_router  # noqa: E402
+
+app.include_router(extras_router)
+from .groups import router as group_router  # noqa: E402
+
+app.include_router(group_router)
 app.mount("/", mcp_app)  # keep last

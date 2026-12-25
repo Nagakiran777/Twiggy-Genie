@@ -32,6 +32,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }
   const change = (id: string, n: number, add = false) => {
     if (!session.read()) return setNote("Log in from Account to add dishes.");
+    const code = localStorage.getItem("group");
+    if (code && add) {
+      send<{ items: { dish_id: string; mine: boolean; quantity: number }[] }>("GET", `/api/groups/${code}`)
+        .then((g) => send("PUT", `/api/groups/${code}/items/${id}`, { quantity: (g.items.find((i) => i.mine && i.dish_id === id)?.quantity ?? 0) + n }))
+        .then(() => setNote("Added to the group order"))
+        .catch((e) => { if (/closed|not found/i.test(e.message)) localStorage.removeItem("group"); setNote(e.message); });
+      return;
+    }
     const have = cart?.items.find((i) => i.dish_id === id)?.quantity ?? 0;
     run(() => send<Cart>("PUT", `/api/cart/items/${id}`, { quantity: add ? have + n : n }), add ? "Added to cart" : "");
   };
