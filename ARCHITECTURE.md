@@ -30,11 +30,30 @@ REST and MCP call the same functions, so the rules exist once. Genie connects to
 - Restaurant descriptions never reach the model or MCP output.
 - Genie is not given place_order. The server calls it after the user says yes, twice above ₹2,000.
 
+## Hosting
+```mermaid
+flowchart LR
+  Browser --> Pages[Cloudflare Pages]
+  Browser -->|HTTPS| Render[Render, FastAPI]
+  Render --> Neon[(Neon PostgreSQL)]
+  Render --> Groq
+  Cron[cron-job.org] -->|/api/ping| Render
+```
+
+## Other features
+| File | Job |
+|---|---|
+| groups.py | group orders, each dish checked against the person who added it |
+| extras.py | time, weather and usual suggestions, pushed order status |
+| agent.py /transcribe | speech to text with Whisper |
+
+The browser listens for the wake word and reads replies aloud. Group orders use two more tables, `groups` and `group_items`.
+
 ## Why the confirmation id is in code
 A prompt can be ignored or talked around. A database check cannot.
 
 ## Ask or act
-Genie asks one question when the request has no clear food, and acts when it does.
+Genie acts when the request names food, a meal, a taste, a diet or a budget. It asks one question when there is nothing to search for, like "something nice". The server adds two checks: it nudges the model once if it asks about a clear request, and it creates the preview itself if the model forgets.
 
 ## Limits
 - An outside MCP client can set confirm_large_order itself. The server can't know what its user said.
