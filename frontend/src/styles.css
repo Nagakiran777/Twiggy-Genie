@@ -30,3 +30,16 @@ main, main section, main li, main .card { min-width: 0; }
 @media (max-width: 640px) {
   input, select, textarea { font-size: 16px !important; } /* stops zoom on focus */
 }
+
+/* phones. These rules sit outside Tailwind's layers, so they win over .tab, .btn and .chip */
+@media (max-width: 639px) {
+  nav[aria-label="Main"] { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  nav[aria-label="Main"] .tab { padding: 8px 0; text-align: center; font-size: 13px; }
+  button[aria-label="Genie, your food helper"] { padding: 10px !important; font-size: 24px; }
+  button[aria-label="Genie, your food helper"][aria-expanded="true"] { display: none; }
+  aside[aria-label="Genie chat"] { padding: 12px; font-size: 14px; }
+  aside[aria-label="Genie chat"] .btn, aside[aria-label="Genie chat"] .field { padding: 9px 14px; }
+  aside[aria-label="Genie chat"] .chip { padding: 6px 12px; }
+  aside[aria-label="Genie chat"] [aria-label="Live cart"] { padding: 8px 12px; }
+  aside[aria-label="Genie chat"] [aria-label="Live cart"] > p:not(:first-child) { display: none; }
+}

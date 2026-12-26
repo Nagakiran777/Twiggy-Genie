@@ -183,6 +183,7 @@ async def run(user: User, chat: Chat):
         added, new_pending, cards, used = False, None, {}, {"input": 0, "output": 0}
         nudged = searched = False
         empty = 0
+        preview = None
         for _ in range(6):
             async for kind, value in llm(messages, tools):
                 if kind == "delta":
@@ -214,6 +215,9 @@ async def run(user: User, chat: Chat):
                 continue
             if not calls and searched and not cards and not now["items"] and "₹" in text:  # invented dishes
                 answer["content"] = "I couldn't find a dish that matches all of that in your city. Shall I relax the price or try another kind of food?"
+            if not calls and new_pending and preview and "₹" not in (answer.get("content") or ""):  # always show what "yes" buys
+                answer["content"] = f"{answer.get('content') or ''}\n\nTotal ₹{preview['total']}, " + (
+                    f"lagbhag {preview['eta_minutes']} min." if hindi else f"about {preview['eta_minutes']} min.")
             if not calls:
                 yield {"reply": answer.get("content") or "Sorry, I lost that one. Please send it again.", "pending": new_pending, "memory": memory[-20:],
                        "dishes": list(cards.values())[:4], "usage": used}
@@ -237,6 +241,7 @@ async def run(user: User, chat: Chat):
                             memory += [f"{d['name']} [{d['id']}] ₹{d['price']} at {place}" for d, place in found]
                         if name == "preview_order" and not result.is_error:
                             new_pending = {"confirmation_id": data["confirmation_id"], "large": data["needs_large_order_confirmation"]}
+                            preview = data
                         elif name == "add_to_cart" and not result.is_error:
                             added, new_pending = bool(data["items"]) and '"quantity": 0' not in call["function"]["arguments"].replace('":0', '": 0'), None
                     except Exception as error:
