@@ -14,7 +14,7 @@ const TABS = [["/", "Home"], ["/cart", "Cart"], ["/group", "Group"], ["/orders",
 
 function Tabs({ className = "" }) {
   const count = useCart().cart?.items.reduce((s, i) => s + i.quantity, 0);
-  return <>{TABS.map(([to, label]) => <NavLink key={to} to={to} end className={`tab ${className}`}>{label}{to === "/cart" && !!count && ` (${count})`}</NavLink>)}</>;
+  return <>{TABS.map(([to, label]) => <NavLink key={to} to={to} end className={`tab whitespace-nowrap max-sm:px-2 max-sm:text-sm ${className}`}>{label}{to === "/cart" && !!count && ` (${count})`}</NavLink>)}</>;
 }
 
 createRoot(document.getElementById("root")!).render(

@@ -4,8 +4,17 @@ export type Restaurant = { id: string; name: string; cuisine: string; rating: nu
 export type Dish = { id: string; name: string; veg_type: "veg" | "egg" | "nonveg"; jain_friendly: boolean; spice_level: number; allergens: string[]; price: number; prep_minutes: number; rating: number };
 export type Menu = { restaurant: Restaurant & { city: string; open_hours: string }; dishes: Dish[] };
 
+async function wake(url: string): Promise<Response> {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(url).catch(() => null);
+    if (res && res.status < 502) return res;
+    if (attempt === 6) throw new Error("The server didn’t answer. Try again in a minute.");
+    await new Promise((done) => setTimeout(done, attempt * 3000));
+  }
+}
+
 export async function get<T>(path: string): Promise<T> {
-  const res = await fetch(BASE + path);
+  const res = await wake(BASE + path);
   if (!res.ok) throw new Error(`Request failed (${res.status})`);
   return res.json();
 }

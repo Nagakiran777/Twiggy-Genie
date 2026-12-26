@@ -23,3 +23,10 @@ body::before { content: ""; position: fixed; inset: -20%; z-index: -1; animation
 .tab { @apply rounded-full px-4 py-2 font-semibold; }
 .tab.active { @apply bg-brand-soft text-brand; }
 :focus-visible { outline: 3px solid var(--color-turmeric); outline-offset: 2px; }
+
+/* nothing may make a phone screen scroll or zoom sideways */
+html, body { overflow-x: clip; max-width: 100%; }
+main, main section, main li, main .card { min-width: 0; }
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px !important; } /* stops zoom on focus */
+}

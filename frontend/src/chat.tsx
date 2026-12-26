@@ -28,6 +28,11 @@ export function GenieDock() {
   const [tick, setTick] = useState(0);
   const [wake, setWake] = useState(() => localStorage.getItem("wake") === "on");
   const [hello, setHello] = useState(true);
+  useEffect(() => { // on phones the greeting covers the page, so it goes away
+    if (window.innerWidth >= 640) return;
+    const timer = setTimeout(() => setHello(false), 7000);
+    return () => clearTimeout(timer);
+  }, []);
   const [echo, setEcho] = useState("");
   const [places, setPlaces] = useState<Address[]>([]);
   const [adding, setAdding] = useState(false);
@@ -186,7 +191,7 @@ export function GenieDock() {
       <motion.button aria-label="Genie, your food helper" aria-expanded={open} onClick={() => { if (!open && session.read()) greetRef.current(false); setOpen(!open); setWake(true); }}
         animate={{ y: open ? 0 : [0, -6, 0] }} transition={{ repeat: open ? 0 : Infinity, duration: 3 }} whileHover={{ scale: 1.1 }}
         className="btn fixed bottom-16 right-4 z-50 !rounded-full !p-4 text-3xl sm:bottom-6">🧞</motion.button>
-      <motion.aside aria-label="Genie chat" initial={false} animate={{ x: open ? 0 : "110%" }} inert={!open} transition={{ type: "spring", stiffness: 280, damping: 32 }}
+      <motion.aside aria-label="Genie chat" initial={false} animate={open ? { x: 0, visibility: "visible" as const } : { x: "110%", transitionEnd: { visibility: "hidden" as const } }} inert={!open} transition={{ type: "spring", stiffness: 280, damping: 32 }}
         className="fixed inset-y-0 right-0 z-40 flex w-full max-w-sm flex-col border-l border-ink/10 bg-paper p-4 pb-36 shadow-2xl sm:pb-24">
         <div className="flex items-center justify-between gap-2"><h2 className="mr-auto font-display text-2xl font-extrabold">Genie</h2>
           <button className="chip" onClick={() => { setOpen(false); setLive(false); speechSynthesis.cancel(); }}>Hide</button><button className="chip" disabled={busy} onClick={endChat}>End chat</button></div>

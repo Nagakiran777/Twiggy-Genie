@@ -81,15 +81,15 @@ export function CartPage() {
             </label>
             <p className="text-sm opacity-70">About {Math.max(...items.map((i) => i.eta_minutes))} min</p>
             {items.map((i) => (
-              <motion.div layout key={i.dish_id} className="group flex gap-4 border-t border-ink/10 py-4">
+              <motion.div layout key={i.dish_id} className="group flex gap-2 border-t sm:gap-4 border-ink/10 py-4">
                 <input type="checkbox" aria-label={`Order ${i.name}`} className="mt-9 h-5 w-5 shrink-0 accent-brand" checked={picked.includes(i)} disabled={!!i.blocked} onChange={(e) => tick([i.dish_id], e.target.checked)} />
-                <Photo dish={i.name} className="h-24 w-24 shrink-0 rounded-xl" />
+                <Photo dish={i.name} className="h-16 w-16 shrink-0 rounded-xl sm:h-24 sm:w-24" />
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">{i.name}</p>
                   <p className={`text-sm ${i.veg_type === "veg" ? "text-good" : "text-chilli"}`}>{i.veg_type === "veg" ? "Vegetarian" : i.veg_type === "egg" ? "Contains egg" : "Non-vegetarian"}, spice {i.spice_level} of 5</p>
                   <p className="text-sm opacity-60">{i.allergens.length ? `Allergens: ${i.allergens.join(", ").replaceAll("_", " ")}` : "No listed allergens"}</p>
                   {i.blocked && <p className="text-sm text-chilli">{i.blocked}. Remove it.</p>}
-                  <div className="mt-2 flex items-center gap-3">
+                  <div className="mt-2 flex flex-wrap items-center gap-2 sm:gap-3">
                     <button className="chip" disabled={busy} aria-label="One less" onClick={() => change(i.dish_id, i.quantity - 1)}>−</button>
                     {i.quantity}
                     <button className="chip" disabled={busy || i.quantity >= 20} aria-label="One more" onClick={() => change(i.dish_id, i.quantity + 1)}>+</button>
