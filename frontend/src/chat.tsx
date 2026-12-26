@@ -105,7 +105,7 @@ export function GenieDock() {
         buffer = lines.pop()!;
         for (const line of lines) {
           const event = JSON.parse(line);
-          if (event.tool) { setTools((t) => [...t, event.tool]); streamed = ""; reload(); }
+          if (event.tool) { setTools((t) => [...t, event.tool]); streamed = ""; setMessages(history); reload(); } // drop text written before the tool ran
           else if (event.delta) { streamed += event.delta; answer(streamed); }
           else { if (voice) say(event.reply); setCards(event.dishes ?? []); answer(event.reply); setPending(event.pending); if (event.memory) setMemory(event.memory); }
         }
@@ -176,7 +176,7 @@ export function GenieDock() {
   };
   askRef.current = ask;
   const submit = (e: FormEvent) => { e.preventDefault(); ask(text); };
-  const endChat = () => { setMessages([]); setMemory([]); setPending(null); setTools([]); setUpdates({}); setOpen(false); setLive(false); speechSynthesis.cancel(); };
+  const endChat = () => { setMessages([]); setMemory([]); setPending(null); setTools([]); setCards([]); setUpdates({}); setOpen(false); setLive(false); speechSynthesis.cancel(); };
   return (
     <>
       {!open && hello && (

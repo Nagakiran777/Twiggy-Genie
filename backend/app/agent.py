@@ -185,8 +185,12 @@ async def run(user: User, chat: Chat):
         empty = 0
         preview = None
         for _ in range(6):
+            # hold back text that the checks below may still replace, so it never flashes on screen
+            may_change = (not added and not nudged and CLEAR.search(chat.messages[-1].content)) or (searched and not cards and not now["items"])
             async for kind, value in llm(messages, tools):
                 if kind == "delta":
+                    if may_change:
+                        continue
                     yield {"delta": value}
                 else:
                     answer = value
@@ -211,7 +215,6 @@ async def run(user: User, chat: Chat):
                 nudged = True  # one push to act on a clear request
                 messages.append({"role": "system", "content": "This request is clear. Search if you have not, then add_to_cart the best listed match. "
                                  "Do not substitute if the user named a dish that is unavailable."})
-                yield {"delta": "\n"}
                 continue
             if not calls and searched and not cards and not now["items"] and "₹" in text:  # invented dishes
                 answer["content"] = "I couldn't find a dish that matches all of that in your city. Shall I relax the price or try another kind of food?"
