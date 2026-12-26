@@ -27,6 +27,11 @@ def database_error(request, exc):
     return JSONResponse({"detail": "Database unavailable or not set up"}, status_code=503)
 
 
+@app.get("/api/ping")
+def ping():
+    return {"ok": True}  # for uptime checks; doesn't wake the database
+
+
 @app.get("/api/health")
 def health(db: Session = Depends(get_db)):
     count = lambda model: db.scalar(select(func.count()).select_from(model))
