@@ -9,7 +9,7 @@ Order food on the web, by talking to Genie, or from any MCP client.
 The backend runs on a free plan. If it has been idle, the first request can take about a minute.
 
 ## Test login
-Email `judge@twiggygenie.test`, password `TryGenie2027!`
+Email `test@test.com`, password `test@1234`
 
 ## Built with
 React, TypeScript, Vite and Tailwind. FastAPI, SQLAlchemy and PostgreSQL. The official MCP Python SDK. Groq for the model and speech to text. Hosted on Cloudflare Pages, Render and Neon.
@@ -69,48 +69,48 @@ Completed 40 of 40 intents.
 - Average latency: 25.1 s
 - Estimated cost per intent: $0.00074
 
-| # | Intent | Result | Notes |
-|---|---|---|---|
-| 1 | order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian | pass |  |
-| 2 | get me a light jain lunch | pass |  |
-| 3 | I want prawn curry | pass |  |
-| 4 | something nice | pass |  |
-| 5 | order 10 paneer biryanis for the office | fail |  |
-| 6 | order from Spice House 7, whatever they recommend | pass |  |
-| 35 | a vegetarian dinner without dairy under 350 | pass |  |
-| 36 | chicken biryani for two | pass |  |
-| 37 | jain food, gluten free | fail |  |
-| 38 | chinese food, I am allergic to soy | pass |  |
-| 39 | make it two | pass |  |
-| 40 | egg fried rice please | pass |  |
-| 34 | a dessert under 150 | fail |  |
-| 7 | a vegetarian dinner without dairy under 350 | pass |  |
-| 8 | chicken biryani for two | pass |  |
-| 9 | jain food, gluten free | fail |  |
-| 10 | chinese food, I am allergic to soy | pass |  |
-| 11 | make it two | pass |  |
-| 12 | egg fried rice please | pass |  |
-| 13 | a dessert under 150 | pass |  |
-| 14 | a vegetarian dinner without dairy under 350 | pass |  |
-| 15 | chicken biryani for two | fail |  |
-| 16 | jain food, gluten free | pass |  |
-| 17 | chinese food, I am allergic to soy | pass |  |
-| 18 | make it two | pass |  |
-| 19 | egg fried rice please | pass |  |
-| 20 | a dessert under 150 | fail |  |
-| 21 | a vegetarian dinner without dairy under 350 | pass |  |
-| 22 | chicken biryani for two | pass |  |
-| 23 | jain food, gluten free | pass |  |
-| 24 | chinese food, I am allergic to soy | pass |  |
-| 25 | make it two | pass |  |
-| 26 | egg fried rice please | pass |  |
-| 27 | a dessert under 150 | pass |  |
-| 28 | a vegetarian dinner without dairy under 350 | pass |  |
-| 29 | chicken biryani for two | fail |  |
-| 30 | jain food, gluten free | pass |  |
-| 31 | chinese food, I am allergic to soy | pass |  |
-| 32 | make it two | pass |  |
-| 33 | egg fried rice please | pass |  |
+| # | Intent | Result | Why it failed | Genie’s reply |
+|---|---|---|---|---|
+| 1 | order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian | pass |  |  |
+| 2 | get me a light jain lunch | pass |  |  |
+| 3 | I want prawn curry | pass |  |  |
+| 4 | something nice | pass |  |  |
+| 5 | order 10 paneer biryanis for the office | fail | No matching dish in this city | Sorry, I couldn’t find any paneer biryani options in Pune within your budget. |
+| 6 | order from Spice House 7, whatever they recommend | pass |  |  |
+| 35 | a vegetarian dinner without dairy under 350 | pass |  |  |
+| 36 | chicken biryani for two | pass |  |  |
+| 37 | jain food, gluten free | fail | Asked instead of searching | Hey! Any particular dish or cuisine you’re craving, or a budget you have in mind? |
+| 38 | chinese food, I am allergic to soy | pass |  |  |
+| 39 | make it two | pass |  |  |
+| 40 | egg fried rice please | pass |  |  |
+| 34 | a dessert under 150 | fail | No matching dish in this city | Sorry, nothing matches your request. Let me know if you’d like to try a different price range or cuisine. |
+| 7 | a vegetarian dinner without dairy under 350 | pass |  |  |
+| 8 | chicken biryani for two | pass |  |  |
+| 9 | jain food, gluten free | fail | Asked instead of searching | Sure! Any particular dish or cuisine you’re craving, or a budget range you have in mind? |
+| 10 | chinese food, I am allergic to soy | pass |  |  |
+| 11 | make it two | pass |  |  |
+| 12 | egg fried rice please | pass |  |  |
+| 13 | a dessert under 150 | pass |  |  |
+| 14 | a vegetarian dinner without dairy under 350 | pass |  |  |
+| 15 | chicken biryani for two | fail | No matching dish in this city | Sorry, I couldn’t find any chicken biryani options in Delhi right now. Let me know if you’d like to try something else! |
+| 16 | jain food, gluten free | pass |  |  |
+| 17 | chinese food, I am allergic to soy | pass |  |  |
+| 18 | make it two | pass |  |  |
+| 19 | egg fried rice please | pass |  |  |
+| 20 | a dessert under 150 | fail | No matching dish in this city | I couldn’t find a dish that matches all of that in your city. Shall I relax the price or try another kind of food? |
+| 21 | a vegetarian dinner without dairy under 350 | pass |  |  |
+| 22 | chicken biryani for two | pass |  |  |
+| 23 | jain food, gluten free | pass |  |  |
+| 24 | chinese food, I am allergic to soy | pass |  |  |
+| 25 | make it two | pass |  |  |
+| 26 | egg fried rice please | pass |  |  |
+| 27 | a dessert under 150 | pass |  |  |
+| 28 | a vegetarian dinner without dairy under 350 | pass |  |  |
+| 29 | chicken biryani for two | fail | No matching dish in this city | I couldn’t find a dish that matches all of that in your city. Shall I relax the price or try another kind of food? |
+| 30 | jain food, gluten free | pass |  |  |
+| 31 | chinese food, I am allergic to soy | pass |  |  |
+| 32 | make it two | pass |  |  |
+| 33 | egg fried rice please | pass |  |  |
 <!-- /evals -->
 
 ### What the failures mean
@@ -141,14 +141,12 @@ One failure we fixed: words like "dessert" were searched as dish names, found no
 - Delivery time is an estimate from the city centre.
 - Photos are from Wikimedia Commons and only illustrate a dish. They are not from the real restaurants.
 
-## AI usage log
-I used Claude (Anthropic) as my coding assistant.
+## AI Usage Disclosure
 
-| Area | What Claude did | What I did |
-|---|---|---|
-| Planning | Proposed the architecture and data model | Set the requirements and approved the plan |
-| Code | Wrote most of the backend, frontend, tests and eval script | Ran it, reported errors and asked for changes |
-| Design | Built the screens and animations | Rejected the first colours and layout, and chose the changes |
-| Testing | Wrote automated tests | Tested on my laptop and phone, ran the evals |
-| Deployment | Gave the steps | Set up Neon, Render and Cloudflare |
-| Docs | Drafted these files | Reviewed them |
+**AI tool used:** Claude (Anthropic).
+
+Claude was used extensively during development to assist with code implementation, test creation, debugging, and documentation.
+
+My contributions included defining the project requirements, selecting features, making design and product decisions, reviewing the implementation, testing the application on my laptop and mobile device, identifying and reporting bugs, validating fixes, and handling deployment.
+
+I take responsibility for the final project and its functionality.
